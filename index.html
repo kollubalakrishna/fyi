@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYI Concept Store — Riyadh</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F9F8F4',
+            bone: '#F5F3EE',
+            eerie: '#1A1A1A',
+            champagne: '#C9A96E',
+            champagneLight: '#D4BA8A',
+            greige: '#B8B0A4',
+            greigeLight: '#E8E3DB',
+            warmGray: '#A69D93',
+          },
+          fontFamily: {
+            cormorant: ['Cormorant Garamond', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #1A1A1A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: #F9F8F4;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s ease forwards;
+    }
+
+    .loader-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: #C9A96E;
+      margin-top: 8px;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s ease forwards;
+    }
+
+    .loader-line {
+      width: 0;
+      height: 1px;
+      background: #C9A96E;
+      margin-top: 24px;
+      animation: expandLine 1.8s 0.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandLine {
+      0% {
+        width: 0;
+      }
+
+      100% {
+        width: 120px;
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F9F8F4;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #C9A96E;
+      border-radius: 3px;
+    }
+
+    /* Hero */
+    .hero-section {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Product Card Hover */
+    .product-card .product-img-secondary {
+      opacity: 0;
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      position: absolute;
+      inset: 0;
+    }
+
+    .product-card:hover .product-img-secondary {
+      opacity: 1;
+    }
+
+    .product-card:hover .product-img-primary {
+      transform: scale(1.04);
+    }
+
+    .product-card .product-img-primary {
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Ghost Button */
+    .ghost-btn {
+      border: 1px solid #1A1A1A;
+      background: transparent;
+      color: #1A1A1A;
+      padding: 14px 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ghost-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #1A1A1A;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    .ghost-btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .ghost-btn:hover {
+      color: #F9F8F4;
+    }
+
+    .ghost-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ghost-btn-light {
+      border-color: rgba(249, 248, 244, 0.4);
+      color: #F9F8F4;
+    }
+
+    .ghost-btn-light::before {
+      background: #F9F8F4;
+    }
+
+    .ghost-btn-light:hover {
+      color: #1A1A1A;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(249, 248, 244, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(249, 248, 244, 0.3);
+    }
+
+    .glass-dark {
+      background: rgba(26, 26, 26, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Nav */
+    .nav-header {
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s, box-shadow 0.4s;
+    }
+
+    .nav-header.nav-hidden {
+      transform: translateY(-100%);
+    }
+
+    .nav-header.nav-scrolled {
+      background: rgba(249, 248, 244, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(26, 26, 26, 0.06);
+    }
+
+    /* TOGGLE BUTTON - Clear and Visible */
+    .toggle-btn {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: rgba(249, 248, 244, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(26, 26, 26, 0.1);
+      border-radius: 50%;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 110;
+      position: relative;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(201, 169, 110, 0.15);
+      border-color: rgba(201, 169, 110, 0.3);
+      transform: scale(1.05);
+    }
+
+    .toggle-btn .bar {
+      width: 20px;
+      height: 1.5px;
+      background: #1A1A1A;
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .toggle-btn.active .bar:nth-child(1) {
+      transform: translateY(4.25px) rotate(45deg);
+      background: #F9F8F4;
+    }
+
+    .toggle-btn.active .bar:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .toggle-btn.active .bar:nth-child(3) {
+      transform: translateY(-4.25px) rotate(-45deg);
+      background: #F9F8F4;
+    }
+
+    .toggle-btn.active {
+      background: rgba(201, 169, 110, 0.2);
+      border-color: rgba(201, 169, 110, 0.4);
+    }
+
+    /* When scrolled, toggle adjusts */
+    .nav-scrolled .toggle-btn {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Menu Overlay */
+    #menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #1A1A1A;
+      color: #F9F8F4;
+      clip-path: circle(0% at 40px 40px);
+      transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+      overflow-y: auto;
+    }
+
+    #menu-overlay.menu-open {
+      clip-path: circle(150% at 40px 40px);
+    }
+
+    #menu-overlay a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: #F9F8F4;
+      display: block;
+      padding: 0.4rem 0;
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.5s, transform 0.5s, color 0.3s;
+    }
+
+    #menu-overlay.menu-open a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #menu-overlay a:hover {
+      color: #C9A96E;
+    }
+
+    /* Masonry Grid */
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .masonry-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .masonry-grid .product-card:nth-child(1) {
+      grid-row: span 2;
+    }
+
+    .masonry-grid .product-card:nth-child(4) {
+      grid-row: span 2;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      animation: marquee 30s linear infinite;
+    }
+
+    /* Floating label */
+    .floating-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(26, 26, 26, 0.75);
+      color: #F9F8F4;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 200;
+      padding: 16px 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Parallax subtle */
+    .parallax-img {
+      transition: transform 0.1s linear;
+    }
+
+    /* Wishlist heart */
+    .wishlist-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(249, 248, 244, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+    }
+
+    .product-card:hover .wishlist-btn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .wishlist-btn:hover {
+      background: #C9A96E;
+    }
+
+    .wishlist-btn:hover iconify-icon {
+      color: #F9F8F4;
+    }
+
+    .wishlist-btn.active {
+      opacity: 1;
+      transform: scale(1);
+      background: #C9A96E;
+    }
+
+    .wishlist-btn.active iconify-icon {
+      color: #F9F8F4;
+    }
+
+    /* Image placeholder shimmer */
+    .img-placeholder {
+      background: linear-gradient(110deg, #E8E3DB 30%, #F5F3EE 50%, #E8E3DB 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-alabaster text-eerie font-inter">
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-text">FYI</div>
+    <div class="loader-sub">Concept Store</div>
+    <div class="loader-line"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast glass-dark text-alabaster" id="toast"></div>
+
+  <!-- Navigation -->
+  <header class="nav-header fixed top-0 left-0 right-0 z-50 px-5 md:px-10 py-4" id="nav">
+    <div class="flex items-center justify-between max-w-[1400px] mx-auto">
+      <!-- Toggle Button - Clearly Visible -->
+      <button class="toggle-btn" id="menu-btn" aria-label="Toggle menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Logo -->
+      <a href="#" class="absolute left-1/2 -translate-x-1/2 z-[60] text-center">
+        <div class="font-cormorant text-[1.6rem] md:text-[2rem] font-light tracking-[0.25em] text-eerie">
+          FYI CONCEPT
+        </div>
+        <div class="text-[7px] tracking-[0.45em] text-warmGray uppercase font-inter font-light -mt-0.5">
+          Store
+        </div>
+      </a>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3 z-[60]">
+        <button
+          class="hidden md:flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase font-light text-eerie hover:text-champagne transition-colors duration-300"
+          onclick="showToast('Search coming soon…')">
+          <iconify-icon icon="lucide:search" width="16" height="16"></iconify-icon>
+          Search
+        </button>
+        <button class="hidden md:block w-[1px] h-4 bg-eerie/10 mx-1"></button>
+        <button class="relative p-2" id="cart-btn" aria-label="Shopping bag">
+          <iconify-icon icon="lucide:shopping-bag" width="20" height="20" class="text-eerie"></iconify-icon>
+          <span
+            class="absolute top-0.5 right-0.5 w-4 h-4 bg-champagne text-white text-[8px] flex items-center justify-center font-medium rounded-full">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Overlay -->
+  <div id="menu-overlay">
+    <div class="min-h-screen flex flex-col justify-center px-8 md:px-20 lg:px-32 max-w-[1400px] mx-auto">
+      <div class="space-y-1">
+        <a href="#new" style="transition-delay: 0.15s">New Arrivals</a>
+        <a href="#women" style="transition-delay: 0.2s">Women</a>
+        <a href="#men" style="transition-delay: 0.25s">Men</a>
+        <a href="#accessories" style="transition-delay: 0.3s">Accessories</a>
+        <a href="#editorial" style="transition-delay: 0.35s">Editorial</a>
+        <a href="#about" style="transition-delay: 0.4s">About</a>
+      </div>
+      <div
+        class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 text-xs tracking-[0.12em] uppercase font-light text-alabaster/40">
+        <div>
+          <p class="mb-2 text-champagne text-[10px] tracking-[0.2em]">Visit</p>
+          <p class="font-inter font-light normal-case tracking-normal">Riyadh, Saudi Arabia</p>
+        </div>
+        <div>
+          <p class="mb-2 text-champagne text-[10px] tracking-[0.2em]">Contact</p>
+          <p class="font-inter font-light normal-case tracking-normal">+966 533 224 637</p>
+        </div>
+        <div>
+          <p class="mb-2 text-champagne text-[10px] tracking-[0.2em]">Hours</p>
+          <p class="font-inter font-light normal-case tracking-normal">Sun–Thu 3 PM – 11 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section relative bg-eerie">
+    <!-- Background Image - Full editorial fashion shot -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1600&h=1000&fit=crop&q=80"
+        alt="High fashion editorial" class="w-full h-full object-cover opacity-70">
+      <div class="absolute inset-0 bg-gradient-to-r from-eerie/80 via-eerie/40 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-eerie/90 via-transparent to-eerie/30"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="absolute inset-0 flex items-end z-10 px-6 md:px-10 lg:px-20 pb-24 md:pb-20 md:items-center">
+      <div class="max-w-[1400px] mx-auto w-full">
+        <div class="md:max-w-xl">
+          <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-5 font-light reveal">
+            SS25 Collection
+          </p>
+          <h1 class="font-cormorant text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.9] font-light text-alabaster mb-6 reveal"
+            style="transition-delay: 0.15s">
+            The Art of<br>
+            <em class="italic font-medium">Quiet</em> Luxury
+          </h1>
+          <p class="text-sm md:text-base font-light text-alabaster/60 leading-relaxed max-w-md mb-10 reveal"
+            style="transition-delay: 0.3s">
+            Curated pieces from the world's most refined ateliers. Discover an edit that speaks in whispers.
+          </p>
+          <div class="flex flex-wrap gap-4 reveal" style="transition-delay: 0.45s">
+            <button class="ghost-btn ghost-btn-light" onclick="showToast('Exploring the collection…')"><span>Explore
+                Collection</span></button>
+            <button class="ghost-btn ghost-btn-light" onclick="showToast('Playing editorial film…')"><span>Watch
+                Film</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fabric Texture Insert (desktop) -->
+    <div
+      class="absolute right-0 top-1/2 -translate-y-1/2 w-[30%] h-[60%] hidden lg:block overflow-hidden rounded-l-sm opacity-40 mix-blend-lighten">
+      <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=900&fit=crop&q=80"
+        alt="Fabric texture" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3">
+      <span class="text-[9px] tracking-[0.3em] uppercase text-alabaster/40 font-light">Scroll</span>
+      <div class="w-[1px] h-10 relative overflow-hidden">
+        <div class="w-full h-full bg-gradient-to-b from-champagne to-transparent"></div>
+        <div class="w-full h-3 bg-champagne absolute top-0 animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Banner -->
+  <div class="bg-eerie py-4 overflow-hidden border-t border-white/5">
+    <div class="marquee-track flex items-center whitespace-nowrap" style="width: max-content;">
+      <span class="inline-flex items-center gap-8 mx-4">
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Curated in Riyadh</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Global Ateliers</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Quiet Luxury</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Timeless Design</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Conscious Fashion</span>
+        <span class="text-champagne text-xs">✦</span>
+      </span>
+      <span class="inline-flex items-center gap-8 mx-4">
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Curated in Riyadh</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Global Ateliers</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Quiet Luxury</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Timeless Design</span>
+        <span class="text-champagne text-xs">✦</span>
+        <span class="font-cormorant text-alabaster/50 text-lg italic">Conscious Fashion</span>
+        <span class="text-champagne text-xs">✦</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- New Arrivals Section -->
+  <section class="py-20 md:py-32 px-5 md:px-10 lg:px-20" id="new">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-end justify-between mb-12 md:mb-16 reveal">
+        <div>
+          <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-3 font-light">New In</p>
+          <h2 class="font-cormorant text-4xl md:text-5xl lg:text-6xl font-light">
+            New <em class="italic">Arrivals</em>
+          </h2>
+        </div>
+        <a href="#"
+          class="hidden md:flex items-center gap-2 text-[10px] tracking-[0.2em] uppercase text-eerie hover:text-champagne transition-colors duration-300 font-light group">
+          View All
+          <iconify-icon icon="lucide:arrow-right" width="14" height="14"
+            class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+        </a>
+      </div>
+
+      <!-- Masonry Product Grid -->
+      <div class="masonry-grid">
+        <!-- Product 1 - Tall -->
+        <div class="product-card relative group cursor-pointer reveal">
+          <div class="relative overflow-hidden rounded-sm">
+            <div class="floating-label">New</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=900&fit=crop&q=80"
+              alt="Structured Linen Coat"
+              class="product-img-primary w-full h-full object-cover min-h-[400px] md:min-h-[600px]">
+            <img src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=600&h=900&fit=crop&q=80"
+              alt="Lifestyle - coat worn"
+              class="product-img-secondary w-full h-full object-cover min-h-[400px] md:min-h-[600px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Structured Linen Coat')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">Maison Cléo</p>
+            <h3 class="font-cormorant text-xl font-light">Structured Linen Coat</h3>
+            <p class="text-sm font-light text-eerie">SAR 4,200</p>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card relative group cursor-pointer reveal" style="transition-delay: 0.1s">
+          <div class="relative overflow-hidden rounded-sm">
+            <div class="floating-label">New</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=600&h=700&fit=crop&q=80"
+              alt="Silk Drape Blouse" class="product-img-primary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&h=700&fit=crop&q=80"
+              alt="Blouse on model" class="product-img-secondary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Silk Drape Blouse')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">Gabriela Hearst</p>
+            <h3 class="font-cormorant text-xl font-light">Silk Drape Blouse</h3>
+            <p class="text-sm font-light text-eerie">SAR 3,100</p>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card relative group cursor-pointer reveal" style="transition-delay: 0.2s">
+          <div class="relative overflow-hidden rounded-sm">
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=700&fit=crop&q=80"
+              alt="Wool Tailored Trousers"
+              class="product-img-primary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&h=700&fit=crop&q=80"
+              alt="Trousers detail" class="product-img-secondary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Wool Tailored Trousers')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">The Row</p>
+            <h3 class="font-cormorant text-xl font-light">Wool Tailored Trousers</h3>
+            <p class="text-sm font-light text-eerie">SAR 5,800</p>
+          </div>
+        </div>
+
+        <!-- Product 4 - Tall -->
+        <div class="product-card relative group cursor-pointer reveal" style="transition-delay: 0.15s">
+          <div class="relative overflow-hidden rounded-sm">
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=900&fit=crop&q=80"
+              alt="Ribbed Knit Dress"
+              class="product-img-primary w-full h-full object-cover min-h-[400px] md:min-h-[600px]">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=900&fit=crop&q=80"
+              alt="Dress on model"
+              class="product-img-secondary w-full h-full object-cover min-h-[400px] md:min-h-[600px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Ribbed Knit Dress')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">Lemaire</p>
+            <h3 class="font-cormorant text-xl font-light">Ribbed Knit Dress</h3>
+            <p class="text-sm font-light text-eerie">SAR 4,750</p>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card relative group cursor-pointer reveal" style="transition-delay: 0.25s">
+          <div class="relative overflow-hidden rounded-sm">
+            <div class="floating-label" style="background: rgba(201,169,110,0.85)">Exclusive</div>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=700&fit=crop&q=80"
+              alt="Mini Leather Saddle Bag"
+              class="product-img-primary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=600&h=700&fit=crop&q=80"
+              alt="Bag held by model" class="product-img-secondary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Mini Leather Saddle Bag')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">Jil Sander</p>
+            <h3 class="font-cormorant text-xl font-light">Mini Leather Saddle Bag</h3>
+            <p class="text-sm font-light text-eerie">SAR 6,400</p>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card relative group cursor-pointer reveal" style="transition-delay: 0.3s">
+          <div class="relative overflow-hidden rounded-sm">
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)"
+              aria-label="Add to wishlist">
+              <iconify-icon icon="lucide:heart" width="16" height="16" class="text-eerie"></iconify-icon>
+            </button>
+            <img src="https://images.unsplash.com/photo-1601924921557-45e8e0e8527a?w=600&h=700&fit=crop&q=80"
+              alt="Cashmere Wrap Scarf" class="product-img-primary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <img src="https://images.unsplash.com/photo-1601244005535-a48d21d951ac?w=600&h=700&fit=crop&q=80"
+              alt="Scarf detail" class="product-img-secondary w-full object-cover min-h-[280px] md:min-h-[350px]">
+            <div
+              class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <button class="ghost-btn ghost-btn-light w-full text-[10px] py-3"
+                onclick="event.stopPropagation(); showToast('Added to bag — Cashmere Wrap Scarf')">
+                <span>Quick Add</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 space-y-1.5">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-warmGray font-light">Brunello Cucinelli</p>
+            <h3 class="font-cormorant text-xl font-light">Cashmere Wrap Scarf</h3>
+            <p class="text-sm font-light text-eerie">SAR 3,600</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center md:hidden">
+        <button class="ghost-btn"><span>View All Arrivals</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial / Split Section -->
+  <section class="relative py-0" id="editorial">
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[80vh]">
+      <div class="relative overflow-hidden reveal">
+        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1000&h=1200&fit=crop&q=80"
+          alt="Editorial — fashion in architectural setting"
+          class="w-full h-[60vh] md:h-full object-cover hover:scale-105 transition-transform duration-[1.5s]">
+      </div>
+      <div class="flex items-center bg-eerie px-8 md:px-16 lg:px-24 py-20 md:py-0 reveal"
+        style="transition-delay: 0.2s">
+        <div class="max-w-lg">
+          <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-6 font-light">FYI Editorial</p>
+          <h2 class="font-cormorant text-4xl md:text-5xl lg:text-6xl font-light text-alabaster leading-[0.95] mb-8">
+            Between<br>
+            <em class="italic">Desert</em> &<br>
+            Design
+          </h2>
+          <p class="text-sm font-light text-alabaster/50 leading-[1.8] mb-10">
+            An intimate exploration of form and function, shot against the raw architectural beauty of Riyadh's evolving
+            skyline. Where traditional craft meets contemporary vision.
+          </p>
+          <button class="ghost-btn ghost-btn-light" onclick="showToast('Opening editorial…')"><span>Read
+              Editorial</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="py-20 md:py-32 px-5 md:px-10 lg:px-20" id="women">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="mb-12 md:mb-16 reveal">
+        <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-3 font-light">Curated</p>
+        <h2 class="font-cormorant text-4xl md:text-5xl lg:text-6xl font-light">
+          Shop by <em class="italic">Edit</em>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+        <!-- Women -->
+        <div class="group relative overflow-hidden rounded-sm cursor-pointer reveal h-[55vh] md:h-[70vh]">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800&h=1000&fit=crop&q=80"
+            alt="Women's Edit"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.2s]">
+          <div class="absolute inset-0 bg-gradient-to-t from-eerie/80 via-eerie/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-champagne mb-2 font-light">48 Pieces</p>
+            <h3 class="font-cormorant text-3xl md:text-4xl text-alabaster font-light mb-4">Women</h3>
+            <div
+              class="flex items-center gap-2 text-alabaster/60 text-[10px] tracking-[0.2em] uppercase font-light group-hover:text-champagne transition-colors duration-300">
+              <span>Explore</span>
+              <iconify-icon icon="lucide:arrow-right" width="12" height="12"
+                class="group-hover:translate-x-2 transition-transform duration-300"></iconify-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- Men -->
+        <div class="group relative overflow-hidden rounded-sm cursor-pointer reveal h-[55vh] md:h-[70vh]"
+          style="transition-delay: 0.1s">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&h=1000&fit=crop&q=80"
+            alt="Men's Edit"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.2s]">
+          <div class="absolute inset-0 bg-gradient-to-t from-eerie/80 via-eerie/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-champagne mb-2 font-light">32 Pieces</p>
+            <h3 class="font-cormorant text-3xl md:text-4xl text-alabaster font-light mb-4">Men</h3>
+            <div
+              class="flex items-center gap-2 text-alabaster/60 text-[10px] tracking-[0.2em] uppercase font-light group-hover:text-champagne transition-colors duration-300">
+              <span>Explore</span>
+              <iconify-icon icon="lucide:arrow-right" width="12" height="12"
+                class="group-hover:translate-x-2 transition-transform duration-300"></iconify-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accessories -->
+        <div class="group relative overflow-hidden rounded-sm cursor-pointer reveal h-[55vh] md:h-[70vh]"
+          style="transition-delay: 0.2s">
+          <img src="https://images.unsplash.com/photo-1611923134239-b9be5816e23c?w=800&h=1000&fit=crop&q=80"
+            alt="Accessories Edit"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.2s]">
+          <div class="absolute inset-0 bg-gradient-to-t from-eerie/80 via-eerie/20 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-champagne mb-2 font-light">24 Pieces</p>
+            <h3 class="font-cormorant text-3xl md:text-4xl text-alabaster font-light mb-4">Accessories</h3>
+            <div
+              class="flex items-center gap-2 text-alabaster/60 text-[10px] tracking-[0.2em] uppercase font-light group-hover:text-champagne transition-colors duration-300">
+              <span>Explore</span>
+              <iconify-icon icon="lucide:arrow-right" width="12" height="12"
+                class="group-hover:translate-x-2 transition-transform duration-300"></iconify-icon>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Strip -->
+  <section class="py-16 md:py-24 px-5 md:px-10 lg:px-20 bg-bone overflow-hidden">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-end justify-between mb-10 reveal">
+        <div>
+          <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-3 font-light">Lookbook</p>
+          <h2 class="font-cormorant text-3xl md:text-4xl font-light">
+            Style <em class="italic">Moments</em>
+          </h2>
+        </div>
+      </div>
+      <div class="flex gap-4 overflow-x-auto pb-4 -mx-5 px-5 md:-mx-10 md:px-10 scrollbar-hide reveal"
+        style="scrollbar-width: none;">
+        <div class="flex-shrink-0 w-[260px] md:w-[300px] group">
+          <div class="overflow-hidden rounded-sm">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&h=650&fit=crop&q=80"
+              alt="Look 01"
+              class="w-full h-[340px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <p class="mt-3 font-cormorant text-lg font-light">Look 01</p>
+          <p class="text-[10px] tracking-[0.15em] uppercase text-warmGray font-light">Effortless Drape</p>
+        </div>
+        <div class="flex-shrink-0 w-[260px] md:w-[300px] group">
+          <div class="overflow-hidden rounded-sm">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&h=650&fit=crop&q=80"
+              alt="Look 02"
+              class="w-full h-[340px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <p class="mt-3 font-cormorant text-lg font-light">Look 02</p>
+          <p class="text-[10px] tracking-[0.15em] uppercase text-warmGray font-light">Architectural Line</p>
+        </div>
+        <div class="flex-shrink-0 w-[260px] md:w-[300px] group">
+          <div class="overflow-hidden rounded-sm">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&h=650&fit=crop&q=80"
+              alt="Look 03"
+              class="w-full h-[340px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <p class="mt-3 font-cormorant text-lg font-light">Look 03</p>
+          <p class="text-[10px] tracking-[0.15em] uppercase text-warmGray font-light">Soft Structure</p>
+        </div>
+        <div class="flex-shrink-0 w-[260px] md:w-[300px] group">
+          <div class="overflow-hidden rounded-sm">
+            <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=500&h=650&fit=crop&q=80"
+              alt="Look 04"
+              class="w-full h-[340px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <p class="mt-3 font-cormorant text-lg font-light">Look 04</p>
+          <p class="text-[10px] tracking-[0.15em] uppercase text-warmGray font-light">Modern Nomad</p>
+        </div>
+        <div class="flex-shrink-0 w-[260px] md:w-[300px] group">
+          <div class="overflow-hidden rounded-sm">
+            <img src="https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?w=500&h=650&fit=crop&q=80"
+              alt="Look 05"
+              class="w-full h-[340px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <p class="mt-3 font-cormorant text-lg font-light">Look 05</p>
+          <p class="text-[10px] tracking-[0.15em] uppercase text-warmGray font-light">Monochrome Quiet</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Values Section -->
+  <section class="py-20 md:py-32 px-5 md:px-10 lg:px-20" id="about">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12">
+        <div class="text-center reveal">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center border border-champagne/30 rounded-full">
+            <iconify-icon icon="lucide:gem" width="22" height="22" class="text-champagne"></iconify-icon>
+          </div>
+          <h3 class="font-cormorant text-2xl font-light mb-4">Curated, Not Collected</h3>
+          <p class="text-sm font-light text-warmGray leading-[1.8]">
+            Every piece in our edit is chosen with intention. We work directly with ateliers who share our commitment to
+            quiet excellence.
+          </p>
+        </div>
+        <div class="text-center reveal" style="transition-delay: 0.1s">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center border border-champagne/30 rounded-full">
+            <iconify-icon icon="lucide:leaf" width="22" height="22" class="text-champagne"></iconify-icon>
+          </div>
+          <h3 class="font-cormorant text-2xl font-light mb-4">Conscious Craft</h3>
+          <p class="text-sm font-light text-warmGray leading-[1.8]">
+            Sustainability is not a feature — it's a prerequisite. We partner only with houses that prioritize
+            responsible production.
+          </p>
+        </div>
+        <div class="text-center reveal" style="transition-delay: 0.2s">
+          <div class="w-16 h-16 mx-auto mb-6 flex items-center justify-center border border-champagne/30 rounded-full">
+            <iconify-icon icon="lucide:map-pin" width="22" height="22" class="text-champagne"></iconify-icon>
+          </div>
+          <h3 class="font-cormorant text-2xl font-light mb-4">Rooted in Riyadh</h3>
+          <p class="text-sm font-light text-warmGray leading-[1.8]">
+            From our home in the heart of Saudi Arabia, we bring global perspective with local sensibility. Visit us
+            in-store.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store / Location Section -->
+  <section class="py-20 md:py-32 px-5 md:px-10 lg:px-20 bg-bone">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class="relative overflow-hidden rounded-sm reveal">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&h=700&fit=crop&q=80"
+            alt="FYI Concept Store Interior — Riyadh" class="w-full h-[50vh] md:h-[70vh] object-cover">
+          <div class="absolute bottom-6 left-6 glass rounded-sm px-5 py-3">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-champagne font-light flex items-center gap-2">
+              <iconify-icon icon="lucide:star" width="12" height="12" class="text-champagne"></iconify-icon>
+              4.7 · 23 Reviews
+            </p>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay: 0.15s">
+          <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-4 font-light">Visit Us</p>
+          <h2 class="font-cormorant text-4xl md:text-5xl font-light mb-8">
+            The <em class="italic">Store</em>
+          </h2>
+          <div class="space-y-6 mb-10">
+            <div class="flex items-start gap-4">
+              <iconify-icon icon="lucide:map-pin" width="18" height="18"
+                class="text-champagne mt-1 flex-shrink-0"></iconify-icon>
+              <div>
+                <p class="text-sm font-light leading-relaxed">Riyadh, Saudi Arabia</p>
+                <p class="text-xs font-light text-warmGray mt-1">King Fahd Rd, Al Olaya District</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <iconify-icon icon="lucide:clock" width="18" height="18"
+                class="text-champagne mt-1 flex-shrink-0"></iconify-icon>
+              <div>
+                <p class="text-sm font-light">Sun – Thu: 3:00 PM – 11:00 PM</p>
+                <p class="text-sm font-light">Fri – Sat: 4:00 PM – 12:00 AM</p>
+                <p class="text-xs font-light mt-1" id="store-status">Currently Closed</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <iconify-icon icon="lucide:phone" width="18" height="18"
+                class="text-champagne mt-1 flex-shrink-0"></iconify-icon>
+              <p class="text-sm font-light">+966 533 224 637</p>
+            </div>
+          </div>
+          <button class="ghost-btn" onclick="showToast('Opening directions…')"><span>Get Directions</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="relative py-24 md:py-36 px-5 md:px-10 lg:px-20 bg-eerie overflow-hidden">
+    <!-- Background fashion image -->
+    <div class="absolute inset-0 opacity-15">
+      <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1600&h=800&fit=crop&q=80"
+        alt="Fabric texture background" class="w-full h-full object-cover">
+    </div>
+    <div class="max-w-[1400px] mx-auto text-center relative z-10">
+      <div class="max-w-xl mx-auto reveal">
+        <p class="text-[10px] tracking-[0.4em] uppercase text-champagne mb-4 font-light">Stay Informed</p>
+        <h2 class="font-cormorant text-4xl md:text-5xl font-light text-alabaster mb-6">
+          Join the <em class="italic">Inner Circle</em>
+        </h2>
+        <p class="text-sm font-light text-alabaster/40 leading-[1.8] mb-10">
+          Receive early access to new arrivals, exclusive editorials, and invitations to private events. We respect your
+          inbox.
+        </p>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+          onsubmit="return handleNewsletter(event)">
+          <input type="email" required placeholder="Your email address"
+            class="flex-1 bg-transparent border border-alabaster/15 px-5 py-3.5 text-sm text-alabaster font-light placeholder:text-alabaster/25 focus:outline-none focus:border-champagne/50 transition-colors rounded-sm">
+          <button type="submit"
+            class="ghost-btn ghost-btn-light px-8 py-3.5 whitespace-nowrap"><span>Subscribe</span></button>
+        </form>
+        <p class="text-[10px] text-alabaster/20 mt-4 font-light">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 md:py-24 px-5 md:px-10 lg:px-20 border-t border-eerie/5">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+        <div class="md:col-span-1">
+          <div class="font-cormorant text-3xl font-light tracking-[0.2em] mb-1">FYI CONCEPT</div>
+          <div class="text-[7px] tracking-[0.45em] uppercase text-warmGray font-light mb-6">Store</div>
+          <p class="text-xs font-light text-warmGray leading-[1.8]">
+            Where quiet luxury meets conscious curation. Riyadh, Saudi Arabia.
+          </p>
+          <div class="flex items-center gap-5 mt-6">
+            <a href="#" class="text-warmGray hover:text-champagne transition-colors duration-300"
+              aria-label="Instagram">
+              <iconify-icon icon="lucide:instagram" width="18" height="18"></iconify-icon>
+            </a>
+            <a href="#" class="text-warmGray hover:text-champagne transition-colors duration-300" aria-label="Twitter">
+              <iconify-icon icon="lucide:twitter" width="18" height="18"></iconify-icon>
+            </a>
+            <a href="#" class="text-warmGray hover:text-champagne transition-colors duration-300"
+              aria-label="Pinterest">
+              <iconify-icon icon="simple-icons:pinterest" width="16" height="16"></iconify-icon>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[0.2em] uppercase text-eerie mb-5 font-medium">Shop</p>
+          <ul class="space-y-3">
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">New
+                Arrivals</a></li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Women</a>
+            </li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Men</a>
+            </li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Accessories</a>
+            </li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Sale</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[0.2em] uppercase text-eerie mb-5 font-medium">Information</p>
+          <ul class="space-y-3">
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">About
+                Us</a></li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Sustainability</a>
+            </li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Careers</a>
+            </li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Press</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[10px] tracking-[0.2em] uppercase text-eerie mb-5 font-medium">Support</p>
+          <ul class="space-y-3">
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Contact
+                Us</a></li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Shipping &
+                Returns</a></li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">Size
+                Guide</a></li>
+            <li><a href="#"
+                class="text-sm font-light text-warmGray hover:text-champagne transition-colors duration-300">FAQ</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-eerie/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <p class="text-[10px] font-light text-warmGray/50">© 2025 FYI Concept Store. All rights reserved.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-[10px] font-light text-warmGray/50">
+          <a href="#" class="hover:text-champagne transition-colors">Privacy Policy</a>
+          <span>·</span>
+          <a href="#" class="hover:text-champagne transition-colors">Terms of Service</a>
+          <span>·</span>
+          <a href="#" class="hover:text-champagne transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top"
+    class="fixed bottom-6 right-6 z-50 w-11 h-11 glass rounded-full flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 hover:bg-champagne/10 group shadow-sm"
+    onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <iconify-icon icon="lucide:chevron-up" width="18" height="18"
+      class="text-eerie group-hover:text-champagne transition-colors"></iconify-icon>
+  </button>
+
+  <script>
+    // --- Loader ---
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2500);
+    });
+
+    // --- Navigation Scroll ---
+    const nav = document.getElementById('nav');
+    let lastScrollY = 0;
+    let ticking = false;
+
+    function updateNav() {
+      const scrollY = window.scrollY;
+      if (scrollY > 80) {
+        nav.classList.add('nav-scrolled');
+        if (scrollY > lastScrollY && scrollY > 300) {
+          nav.classList.add('nav-hidden');
+        } else {
+          nav.classList.remove('nav-hidden');
+        }
+      } else {
+        nav.classList.remove('nav-scrolled', 'nav-hidden');
+      }
+      lastScrollY = scrollY;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateNav);
+        ticking = true;
+      }
+    });
+
+    // --- Menu Toggle ---
+    const menuBtn = document.getElementById('menu-btn');
+    const menuOverlay = document.getElementById('menu-overlay');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        menuOverlay.classList.add('menu-open');
+        menuBtn.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        const links = menuOverlay.querySelectorAll('a');
+        links.forEach((link, i) => {
+          link.style.transitionDelay = (0.15 + i * 0.06) + 's';
+        });
+      } else {
+        closeMenu();
+      }
+    });
+
+    function closeMenu() {
+      menuOpen = false;
+      menuOverlay.classList.remove('menu-open');
+      menuBtn.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    menuOverlay.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // --- Scroll Reveal ---
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // --- Back to Top ---
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        backToTop.classList.remove('opacity-0', 'pointer-events-none');
+        backToTop.classList.add('opacity-100');
+      } else {
+        backToTop.classList.add('opacity-0', 'pointer-events-none');
+        backToTop.classList.remove('opacity-100');
+      }
+    });
+
+    // --- Store Status ---
+    function updateStoreStatus() {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Riyadh' };
+      const day = now.toLocaleDateString('en-US', { ...options, weekday: 'short' });
+      const hour = parseInt(now.toLocaleTimeString('en-US', { ...options, hour: 'numeric', hour12: false }));
+
+      const statusEl = document.getElementById('store-status');
+      const isWeekend = day === 'Fri' || day === 'Sat';
+      const openHour = isWeekend ? 16 : 15;
+      const closeHour = isWeekend ? 24 : 23;
+
+      if (hour >= openHour && hour < closeHour) {
+        statusEl.textContent = '● Open Now';
+        statusEl.classList.remove('text-champagne');
+        statusEl.classList.add('text-green-600');
+      } else {
+        statusEl.textContent = 'Currently Closed';
+        statusEl.classList.remove('text-green-600');
+        statusEl.classList.add('text-champagne');
+      }
+    }
+    updateStoreStatus();
+
+    // --- Toast ---
+    let toastTimer;
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // --- Newsletter ---
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const form = e.target;
+      const email = form.querySelector('input[type="email"]').value;
+      showToast('Welcome to the inner circle, ' + email.split('@')[0] + '.');
+      form.reset();
+      return false;
+    }
+
+    // --- Cart ---
+    document.getElementById('cart-btn').addEventListener('click', () => {
+      showToast('Your bag: 2 items — SAR 10,300');
+    });
+
+    // --- Wishlist Toggle ---
+    function toggleWishlist(btn) {
+      btn.classList.toggle('active');
+      const icon = btn.querySelector('iconify-icon');
+      if (btn.classList.contains('active')) {
+        icon.setAttribute('icon', 'lucide:heart');
+        icon.style.fill = '#F9F8F4';
+        showToast('Added to wishlist');
+      } else {
+        icon.style.fill = 'none';
+        showToast('Removed from wishlist');
+      }
+    }
+  </script>
+</body>
+
+</html>
